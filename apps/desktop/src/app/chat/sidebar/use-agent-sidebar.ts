@@ -41,6 +41,7 @@ import { $sessionDotStateById } from '@/store/session-dot-state'
 import { $focusedStoredSessionId } from '@/store/session-focus'
 import { $unconfirmedPinWrites } from '@/store/session-pin-sync'
 import { $removedSessionIds } from '@/store/session-removal'
+import { $sessionWindows } from '@/store/session-windows'
 import { $archivedSessions, $archivedSessionsLoading, loadArchivedSessions } from '@/store/sidebar-archive'
 
 import { fullWindowConnections, messagingPageOwners } from './portal/agent-paging'
@@ -72,6 +73,7 @@ export function useAgentSidebar(props: ComponentProps<typeof ChatSidebar>) {
   const pinWrites = useSimplifiedPinWrites(owner, props.onRetrySessions)
   const sessions = useStore($sessions)
   const sessionsLimit = useStore($sessionsLimit)
+  const sessionWindows = useStore($sessionWindows)
   const messaging = useStore($messagingSessions)
   const cron = useStore($cronSessions)
   const removed = useStore($removedSessionIds)
@@ -381,8 +383,8 @@ export function useAgentSidebar(props: ComponentProps<typeof ChatSidebar>) {
   )
 
   const fullConnections = useMemo(
-    () => fullWindowConnections(sessions, sessionsLimit, agents.owner),
-    [agents.owner, sessions, sessionsLimit]
+    () => fullWindowConnections(sessions, sessionWindows, sessionsLimit, agents.owner),
+    [agents.owner, sessionWindows, sessions, sessionsLimit]
   )
 
   const agentHasMore = useCallback(
